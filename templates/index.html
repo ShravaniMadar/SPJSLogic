@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KLE BCA Khanapur</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+  :root{
+    --c1:#6a11cb; --c2:#2575fc; --c3:#ff6a88; --dark:#0b1020;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--dark); color:#e8ecff; font-family:'Segoe UI',system-ui,sans-serif; overflow-x:hidden}
+  .grad-text{background:linear-gradient(90deg,#8ec5fc,#e0c3fc,#ff9a9e);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 5s linear infinite}
+  @keyframes shine{to{background-position:200% center}}
+
+  /* Navbar */
+  .navbar{backdrop-filter:blur(12px);background:rgba(11,16,32,.65)!important;transition:.3s}
+  .navbar .nav-link{position:relative}
+  .navbar .nav-link::after{content:"";position:absolute;left:50%;bottom:2px;width:0;height:2px;background:var(--c3);transition:.3s;transform:translateX(-50%)}
+  .navbar .nav-link:hover::after{width:70%}
+
+  /* Hero */
+  .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+    background:radial-gradient(circle at 20% 20%,#2a1b6e 0,transparent 45%),radial-gradient(circle at 80% 70%,#0b4fa8 0,transparent 45%),var(--dark)}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;animation:float 9s ease-in-out infinite}
+  .blob.b1{width:260px;height:260px;background:var(--c1);top:8%;left:5%}
+  .blob.b2{width:300px;height:300px;background:var(--c2);bottom:5%;right:8%;animation-delay:-3s}
+  .blob.b3{width:180px;height:180px;background:var(--c3);top:55%;left:40%;animation-delay:-6s}
+  @keyframes float{50%{transform:translateY(-40px) translateX(20px) scale(1.1)}}
+
+  .typing{border-right:3px solid var(--c3);white-space:nowrap;overflow:hidden;display:inline-block;animation:blink .8s step-end infinite}
+  @keyframes blink{50%{border-color:transparent}}
+
+  .btn-glow{background:linear-gradient(135deg,var(--c1),var(--c2));border:0;color:#fff;border-radius:50px;padding:.8rem 2rem;
+    box-shadow:0 10px 30px rgba(37,117,252,.45);transition:.3s}
+  .btn-glow:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 18px 40px rgba(106,17,203,.6);color:#fff}
+
+  /* 3D Cube */
+  .scene{width:220px;height:220px;perspective:900px;margin:auto}
+  .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:spin 14s linear infinite}
+  .scene:hover .cube{animation-play-state:paused}
+  .face{position:absolute;width:220px;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-weight:700;font-size:1.3rem;border:2px solid rgba(255,255,255,.35);border-radius:14px;
+    background:linear-gradient(135deg,rgba(106,17,203,.55),rgba(37,117,252,.55));backdrop-filter:blur(4px);box-shadow:inset 0 0 40px rgba(255,255,255,.15)}
+  .face i{font-size:2.6rem;margin-bottom:6px}
+  .f1{transform:rotateY(0deg) translateZ(110px)}
+  .f2{transform:rotateY(90deg) translateZ(110px)}
+  .f3{transform:rotateY(180deg) translateZ(110px)}
+  .f4{transform:rotateY(-90deg) translateZ(110px)}
+  .f5{transform:rotateX(90deg) translateZ(110px)}
+  .f6{transform:rotateX(-90deg) translateZ(110px)}
+  @keyframes spin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+
+  /* Sections */
+  section{padding:90px 0;position:relative}
+  .section-title{font-weight:800;margin-bottom:10px}
+  .underline{width:80px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--c1),var(--c3));margin:0 auto 50px}
+
+  /* 3D tilt cards */
+  .tilt-wrap{perspective:1000px}
+  .tilt{transform-style:preserve-3d;transition:transform .15s ease-out, box-shadow .3s;border-radius:20px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:2rem;height:100%;
+    box-shadow:0 15px 35px rgba(0,0,0,.35)}
+  .tilt:hover{box-shadow:0 25px 60px rgba(106,17,203,.45)}
+  .tilt .icon{font-size:2.6rem;display:inline-block;transform:translateZ(60px);background:linear-gradient(135deg,#8ec5fc,#e0c3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tilt h5{transform:translateZ(40px)}
+  .tilt p{transform:translateZ(25px);color:#b9c1e6;margin-bottom:0}
+
+  /* Flip cards */
+  .flip{perspective:1000px;height:260px}
+  .flip-inner{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+  .flip:hover .flip-inner{transform:rotateY(180deg)}
+  .flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;text-align:center}
+  .flip-front{background:linear-gradient(135deg,var(--c1),var(--c2))}
+  .flip-back{background:linear-gradient(135deg,var(--c3),#ff9a44);transform:rotateY(180deg)}
+  .flip i{font-size:3rem}
+
+  /* Stats */
+  .stat{text-align:center;padding:2rem;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:.4s}
+  .stat:hover{transform:translateY(-10px) rotateX(8deg);background:rgba(255,255,255,.1)}
+  .stat h2{font-weight:800;font-size:3rem}
+
+  /* Contact */
+  .glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:20px;backdrop-filter:blur(10px)}
+  .form-control{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff}
+  .form-control:focus{background:rgba(255,255,255,.12);color:#fff;border-color:var(--c2);box-shadow:0 0 0 .25rem rgba(37,117,252,.3)}
+  .form-control::placeholder{color:#9aa3cc}
+
+  footer{background:#070a16;padding:30px 0;border-top:1px solid rgba(255,255,255,.08)}
+
+  /* Scroll reveal */
+  .reveal{opacity:0;transform:translateY(60px) rotateX(15deg);transition:all .9s cubic-bezier(.2,.8,.2,1)}
+  .reveal.show{opacity:1;transform:none}
+  .reveal.left{transform:translateX(-80px)}
+  .reveal.right{transform:translateX(80px)}
+  .reveal.left.show,.reveal.right.show{transform:none}
+
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--c1),var(--c3));z-index:2000}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#home"><i class="bi bi-mortarboard-fill me-2"></i>KLE BCA <span class="grad-text">Khanapur</span></a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#courses">Course</a></li>
+        <li class="nav-item"><a class="nav-link" href="#facilities">Facilities</a></li>
+        <li class="nav-item"><a class="nav-link" href="#stats">Highlights</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="home" class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7 reveal left">
+        <span class="badge rounded-pill text-bg-primary mb-3 px-3 py-2">Admissions Open</span>
+        <h1 class="display-3 fw-bold">Welcome to <span class="grad-text">KLE BCA College</span>, Khanapur</h1>
+        <h4 class="mt-3 text-info"><span class="typing" id="typing"></span></h4>
+        <p class="lead mt-3 text-light opacity-75">Learn computing, build projects, and shape a career in technology with a supportive campus and passionate faculty.</p>
+        <a href="#courses" class="btn btn-glow me-2 mt-3">Explore Course</a>
+        <a href="#contact" class="btn btn-outline-light rounded-pill px-4 py-3 mt-3">Enquire Now</a>
+      </div>
+      <div class="col-lg-5 reveal right">
+        <div class="scene" id="scene">
+          <div class="cube">
+            <div class="face f1"><i class="bi bi-code-slash"></i>Coding</div>
+            <div class="face f2"><i class="bi bi-database"></i>Database</div>
+            <div class="face f3"><i class="bi bi-globe2"></i>Web</div>
+            <div class="face f4"><i class="bi bi-cpu"></i>Systems</div>
+            <div class="face f5"><i class="bi bi-cloud"></i>Cloud</div>
+            <div class="face f6"><i class="bi bi-shield-lock"></i>Security</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <h2 class="text-center section-title reveal">About <span class="grad-text">Our College</span></h2>
+    <div class="underline reveal"></div>
+    <div class="row g-4 tilt-wrap">
+      <div class="col-md-4 reveal"><div class="tilt"><i class="bi bi-bullseye icon"></i><h5 class="mt-3">Our Mission</h5><p>To provide quality computer application education that builds strong technical and professional skills.</p></div></div>
+      <div class="col-md-4 reveal"><div class="tilt"><i class="bi bi-eye icon"></i><h5 class="mt-3">Our Vision</h5><p>To nurture capable, ethical and innovative IT professionals ready for a changing world.</p></div></div>
+      <div class="col-md-4 reveal"><div class="tilt"><i class="bi bi-people icon"></i><h5 class="mt-3">Our Community</h5><p>A friendly campus where students, faculty and mentors learn and grow together.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSE -->
+<section id="courses">
+  <div class="container">
+    <h2 class="text-center section-title reveal">Programme <span class="grad-text">Highlights</span></h2>
+    <div class="underline reveal"></div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3 reveal"><div class="flip"><div class="flip-inner">
+        <div class="flip-front"><i class="bi bi-braces"></i><h5 class="mt-3">Programming</h5></div>
+        <div class="flip-back"><p class="mb-0">C, Java, Python and data structures to build a strong coding foundation.</p></div></div></div></div>
+      <div class="col-md-6 col-lg-3 reveal"><div class="flip"><div class="flip-inner">
+        <div class="flip-front"><i class="bi bi-window-sidebar"></i><h5 class="mt-3">Web Technologies</h5></div>
+        <div class="flip-back"><p class="mb-0">HTML, CSS, JavaScript and modern frameworks to create responsive websites.</p></div></div></div></div>
+      <div class="col-md-6 col-lg-3 reveal"><div class="flip"><div class="flip-inner">
+        <div class="flip-front"><i class="bi bi-hdd-network"></i><h5 class="mt-3">Databases & Networks</h5></div>
+        <div class="flip-back"><p class="mb-0">DBMS, SQL and networking concepts used in real-world applications.</p></div></div></div></div>
+      <div class="col-md-6 col-lg-3 reveal"><div class="flip"><div class="flip-inner">
+        <div class="flip-front"><i class="bi bi-kanban"></i><h5 class="mt-3">Projects & Skills</h5></div>
+        <div class="flip-back"><p class="mb-0">Hands-on projects, communication training and career preparation.</p></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section id="facilities">
+  <div class="container">
+    <h2 class="text-center section-title reveal">Campus <span class="grad-text">Facilities</span></h2>
+    <div class="underline reveal"></div>
+    <div class="row g-4 tilt-wrap">
+      <div class="col-md-6 col-lg-3 reveal"><div class="tilt text-center"><i class="bi bi-pc-display icon"></i><h5 class="mt-3">Computer Labs</h5><p>Modern systems and reliable internet.</p></div></div>
+      <div class="col-md-6 col-lg-3 reveal"><div class="tilt text-center"><i class="bi bi-book icon"></i><h5 class="mt-3">Library</h5><p>Books, journals and quiet study space.</p></div></div>
+      <div class="col-md-6 col-lg-3 reveal"><div class="tilt text-center"><i class="bi bi-trophy icon"></i><h5 class="mt-3">Events & Clubs</h5><p>Tech fests, sports and cultural activities.</p></div></div>
+      <div class="col-md-6 col-lg-3 reveal"><div class="tilt text-center"><i class="bi bi-briefcase icon"></i><h5 class="mt-3">Placement Support</h5><p>Training and guidance for careers.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS (edit numbers to match real data) -->
+<section id="stats">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-6 col-lg-3 reveal"><div class="stat"><h2 class="grad-text counter" data-t="3">0</h2><p class="mb-0">Years Programme</p></div></div>
+      <div class="col-6 col-lg-3 reveal"><div class="stat"><h2 class="grad-text counter" data-t="20">0</h2><p class="mb-0">Faculty & Staff</p></div></div>
+      <div class="col-6 col-lg-3 reveal"><div class="stat"><h2 class="grad-text counter" data-t="300">0</h2><p class="mb-0">Students</p></div></div>
+      <div class="col-6 col-lg-3 reveal"><div class="stat"><h2 class="grad-text counter" data-t="50">0</h2><p class="mb-0">Projects Built</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <h2 class="text-center section-title reveal">Get In <span class="grad-text">Touch</span></h2>
+    <div class="underline reveal"></div>
+    <div class="row g-4">
+      <div class="col-lg-5 reveal left">
+        <div class="glass p-4 h-100">
+          <h5 class="mb-4">KLE BCA College, Khanapur</h5>
+          <p><i class="bi bi-geo-alt-fill text-info me-2"></i>Khanapur, Belagavi District, Karnataka</p>
+          <p><i class="bi bi-telephone-fill text-info me-2"></i>+91 XXXXX XXXXX</p>
+          <p><i class="bi bi-envelope-fill text-info me-2"></i>info@example.edu</p>
+          <div class="fs-3 mt-4"><i class="bi bi-facebook me-3"></i><i class="bi bi-instagram me-3"></i><i class="bi bi-youtube"></i></div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal right">
+        <form class="glass p-4" onsubmit="event.preventDefault();this.reset();alert('Thank you! We will contact you soon.')">
+          <div class="row g-3">
+            <div class="col-md-6"><input class="form-control" placeholder="Your Name" required></div>
+            <div class="col-md-6"><input type="email" class="form-control" placeholder="Email" required></div>
+            <div class="col-12"><input class="form-control" placeholder="Phone"></div>
+            <div class="col-12"><textarea class="form-control" rows="4" placeholder="Your Message" required></textarea></div>
+            <div class="col-12"><button class="btn btn-glow w-100">Send Message</button></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="text-center">
+  <div class="container">&copy; <span id="yr"></span> KLE BCA College, Khanapur. All rights reserved.</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Footer year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Typing effect
+  const words = ["Bachelor of Computer Applications","Code. Create. Innovate.","Your Future in IT Starts Here"];
+  const el = document.getElementById('typing');
+  let w = 0, c = 0, del = false;
+  (function type(){
+    const word = words[w];
+    el.textContent = word.substring(0, c);
+    if(!del && c++ === word.length){ del = true; return setTimeout(type, 1500); }
+    if(del && c-- === 0){ del = false; w = (w+1) % words.length; }
+    setTimeout(type, del ? 40 : 90);
+  })();
+
+  // Scroll reveal + counters
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('show');
+        e.target.querySelectorAll('.counter').forEach(animate);
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach((r,i)=>{ r.style.transitionDelay = (i%4)*0.1+'s'; io.observe(r); });
+
+  function animate(n){
+    const t = +n.dataset.t; let v = 0; const step = Math.max(1, Math.ceil(t/60));
+    const id = setInterval(()=>{ v += step; if(v >= t){ v = t; clearInterval(id);} n.textContent = v + '+'; }, 25);
+  }
+
+  // 3D tilt effect
+  document.querySelectorAll('.tilt').forEach(card=>{
+    card.addEventListener('mousemove', e=>{
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left)/r.width - .5;
+      const y = (e.clientY - r.top)/r.height - .5;
+      card.style.transform = `rotateY(${x*18}deg) rotateX(${-y*18}deg) scale(1.03)`;
+    });
+    card.addEventListener('mouseleave', ()=> card.style.transform = '');
+  });
+
+  // Hero parallax on mouse move
+  const hero = document.querySelector('.hero');
+  hero.addEventListener('mousemove', e=>{
+    const x = (e.clientX / innerWidth - .5) * 30;
+    const y = (e.clientY / innerHeight - .5) * 30;
+    document.querySelectorAll('.blob').forEach((b,i)=> b.style.translate = `${x*(i+1)}px ${y*(i+1)}px`);
+  });
+
+  // Scroll progress bar
+  addEventListener('scroll', ()=>{
+    const h = document.documentElement;
+    document.getElementById('progress').style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  });
+</script>
+</body>
+</html>
