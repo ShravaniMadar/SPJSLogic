@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About SPJSLogic – Astronomy Explorer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      min-height: 100vh;
+      color: #e8f1ff;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(0,180,255,.25), transparent 40%),
+        radial-gradient(circle at 85% 70%, rgba(255,150,50,.18), transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(80,120,255,.25), transparent 50%),
+        #020617;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Starfield */
+    .stars, .stars::before, .stars::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 10% 20%, #fff, transparent),
+        radial-gradient(1px 1px at 30% 80%, #bde, transparent),
+        radial-gradient(2px 2px at 60% 30%, #fff, transparent),
+        radial-gradient(1px 1px at 80% 60%, #cde, transparent),
+        radial-gradient(1.5px 1.5px at 90% 10%, #fff, transparent),
+        radial-gradient(1px 1px at 45% 55%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 70% 90%, #ade, transparent),
+        radial-gradient(1px 1px at 20% 60%, #fff, transparent);
+      background-size: 350px 350px;
+      animation: twinkle 6s ease-in-out infinite alternate;
+    }
+    .stars::before { background-size: 220px 220px; opacity: .6; animation-duration: 4s; }
+    .stars::after  { background-size: 500px 500px; opacity: .8; animation-duration: 8s; }
+    @keyframes twinkle { from { opacity: .4; } to { opacity: 1; } }
+
+    /* Glass panel */
+    .glass-panel {
+      position: relative;
+      max-width: 720px;
+      margin: 2rem auto;
+      padding: 1.5rem;
+      border-radius: 32px;
+      background: linear-gradient(160deg, rgba(10,30,70,.75), rgba(5,15,40,.85));
+      border: 1.5px solid rgba(90,200,255,.5);
+      box-shadow: 0 0 40px rgba(0,170,255,.25), inset 0 0 40px rgba(0,150,255,.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-back {
+      border: 1.5px solid rgba(90,200,255,.6);
+      background: rgba(0,60,120,.4);
+      color: #fff;
+      border-radius: 14px;
+      padding: .4rem 1.1rem;
+      font-weight: 600;
+    }
+    .btn-back:hover { background: rgba(0,120,200,.5); color: #fff; }
+
+    /* Floating decorations */
+    .planet-saturn {
+      position: absolute;
+      top: -30px; right: -50px;
+      font-size: 5.5rem;
+      filter: drop-shadow(0 0 20px rgba(255,160,50,.7));
+      animation: float 6s ease-in-out infinite;
+    }
+    .astronaut {
+      position: absolute;
+      top: 190px; right: -40px;
+      font-size: 4.5rem;
+      animation: float 5s ease-in-out infinite reverse;
+      z-index: 2;
+    }
+    .planet-earth {
+      position: fixed;
+      top: 40px; left: 30px;
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #6ff, #0a6a8a 60%, #022);
+      box-shadow: 0 0 30px rgba(0,255,255,.4);
+      animation: float 7s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50%      { transform: translateY(-14px) rotate(3deg); }
+    }
+
+    /* Logo + title */
+    .logo {
+      font-size: 4rem;
+      font-weight: 900;
+      font-style: italic;
+      background: linear-gradient(135deg, #6ff, #39f, #9f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 12px rgba(0,200,255,.7));
+      line-height: 1;
+    }
+    .main-title {
+      font-size: clamp(2.8rem, 8vw, 4.8rem);
+      font-weight: 800;
+      line-height: 1.05;
+      text-shadow: 0 4px 20px rgba(0,150,255,.5);
+    }
+    .main-title .accent {
+      background: linear-gradient(90deg, #3fe0c8, #2a8cff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .subtitle {
+      display: flex; align-items: center; gap: 1rem;
+      font-size: 1.6rem; font-weight: 500; margin: .8rem 0 1.2rem;
+    }
+    .subtitle::before, .subtitle::after {
+      content: ""; flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(90,200,255,.8));
+    }
+    .subtitle::after { transform: scaleX(-1); }
+
+    .intro { max-width: 560px; margin: 0 auto 1.5rem; text-align: center; line-height: 1.6; }
+    .highlight { color: #3fe0e8; font-weight: 500; }
+
+    /* Feature cards */
+    .feature-card {
+      height: 100%;
+      display: flex; align-items: center; gap: .9rem;
+      padding: 1rem;
+      border-radius: 18px;
+      background: rgba(10,25,60,.6);
+      border: 1px solid rgba(90,200,255,.35);
+      box-shadow: inset 0 0 20px rgba(0,150,255,.08);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 0 22px rgba(0,190,255,.4); }
+    .feature-icon {
+      flex: 0 0 64px; height: 64px;
+      display: grid; place-items: center;
+      font-size: 2rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,150,255,.35), rgba(0,40,90,.4));
+      border: 1.5px solid rgba(90,220,255,.6);
+    }
+    .feature-card h5 { margin: 0 0 .25rem; font-weight: 700; font-size: 1.1rem; }
+    .feature-card p  { margin: 0; font-size: .88rem; color: #b9cde8; }
+
+    /* Mission */
+    .mission {
+      display: flex; align-items: center; gap: 1rem;
+      padding: .8rem;
+      border-radius: 18px;
+      background: rgba(10,25,60,.6);
+      border: 1px solid rgba(90,200,255,.35);
+    }
+    .mission-img {
+      flex: 0 0 140px; height: 100px;
+      border-radius: 12px;
+      position: relative; overflow: hidden;
+      background: linear-gradient(180deg, #0a1a5a, #1a3a9a 70%, #061030);
+    }
+    .mission-img::before {
+      content: ""; position: absolute; top: 14px; left: 30px;
+      width: 52px; height: 52px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff, #cde 60%, #89a);
+      box-shadow: 0 0 25px rgba(180,220,255,.9);
+    }
+    .mission-img::after {
+      content: "🌲🌲🌲🌲";
+      position: absolute; bottom: -6px; left: 0; right: 0;
+      font-size: 1.4rem; letter-spacing: -4px; filter: brightness(.25);
+    }
+    .mission h5 { color: #5fd0ff; font-weight: 700; margin-bottom: .3rem; }
+    .mission p  { margin: 0; font-size: .92rem; }
+
+    /* CTA */
+    .btn-explore {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; max-width: 520px; margin: 1.6rem auto .8rem;
+      padding: .9rem 1.4rem;
+      font-size: 1.7rem; font-weight: 700; color: #fff;
+      border-radius: 50px;
+      background: linear-gradient(90deg, rgba(0,80,160,.7), rgba(0,160,220,.5));
+      border: 2px solid rgba(90,230,255,.8);
+      box-shadow: 0 0 25px rgba(0,200,255,.45);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-explore:hover { color: #fff; transform: scale(1.03); box-shadow: 0 0 40px rgba(0,220,255,.7); }
+    .btn-explore .arrow {
+      width: 48px; height: 48px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: #e8f6ff; color: #0a8ad0; font-size: 1.5rem;
+    }
+
+    .footer-text { text-align: center; font-size: .85rem; color: #8fb4e0; }
+    .footer-text strong { color: #bfe3ff; font-size: 1rem; font-weight: 500; }
+
+    @media (max-width: 576px) {
+      .planet-saturn { right: -10px; font-size: 3.5rem; }
+      .astronaut { right: -5px; top: 150px; font-size: 3rem; }
+      .subtitle { font-size: 1.2rem; }
+      .mission-img { flex-basis: 100px; }
+      .btn-explore { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="planet-earth d-none d-md-block"></div>
+
+  <main class="glass-panel">
+    <span class="planet-saturn">🪐</span>
+    <span class="astronaut">🧑‍🚀</span>
+
+    <a href="#" class="btn btn-back mb-3">← Back</a>
+
+    <div class="text-center">
+      <div class="logo">S</div>
+      <h1 class="main-title mt-2">About<br>SPJS<span class="accent">Logic</span></h1>
+      <div class="subtitle">Astronomy Explorer</div>
+      <p class="intro">
+        SPJSLogic Astronomy Explorer helps you explore the wonders of the Universe.
+        Discover upcoming astronomy events, learn fascinating facts, and never miss a
+        celestial moment — from the magical <span class="highlight">Wolf Moon</span> to
+        spectacular <span class="highlight">meteor showers</span> and beyond!
+      </p>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-12 col-sm-6">
+        <div class="feature-card">
+          <div class="feature-icon">🔭</div>
+          <div>
+            <h5>Explore the Universe</h5>
+            <p>Learn about planets, moons, stars &amp; more.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6">
+        <div class="feature-card">
+          <div class="feature-icon">📅</div>
+          <div>
+            <h5>Astronomy Events</h5>
+            <p>Stay updated with full moons, eclipses, meteor showers &amp; more.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6">
+        <div class="feature-card">
+          <div class="feature-icon">🌕</div>
+          <div>
+            <h5>Wolf Moon &amp; Beyond</h5>
+            <p>From Wolf Moon to Supermoon and meteor showers, explore every event.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6">
+        <div class="feature-card">
+          <div class="feature-icon">🔔</div>
+          <div>
+            <h5>Smart Reminders</h5>
+            <p>Get notified before events so you never miss the magic of the night sky.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="mission">
+      <div class="mission-img"></div>
+      <div>
+        <h5>Our Mission</h5>
+        <p>To make astronomy simple, fun and accessible for everyone — inspiring curiosity and a deeper connection with the cosmos.</p>
+      </div>
+    </section>
+
+    <a href="#" class="btn-explore text-decoration-none">
+      <span>Explore the Universe</span>
+      <span class="arrow">→</span>
+    </a>
+
+    <div class="footer-text">
+      <strong>SPJSLogic • Astronomy Explorer</strong><br>
+      Made for stargazers, dreamers &amp; explorers
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
