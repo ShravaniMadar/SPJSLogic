@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPJSLogic - January Events</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      min-height: 100vh;
+      font-family: "Quicksand", "Segoe UI", system-ui, sans-serif;
+      color: #1a0f5c;
+      background:
+        radial-gradient(circle at 0% 100%, rgba(168,85,247,.45), transparent 30%),
+        radial-gradient(circle at 100% 100%, rgba(168,85,247,.45), transparent 30%),
+        linear-gradient(180deg, #0f1654 0%, #1c2a8f 55%, #2a3bb5 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Star field */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 8% 20%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 25% 8%, #fff, transparent),
+        radial-gradient(2px 2px at 45% 30%, #bfe4ff, transparent),
+        radial-gradient(1.5px 1.5px at 62% 12%, #fff, transparent),
+        radial-gradient(2px 2px at 80% 25%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 93% 55%, #fff, transparent),
+        radial-gradient(2px 2px at 12% 65%, #ffe9a8, transparent),
+        radial-gradient(1.5px 1.5px at 70% 80%, #fff, transparent);
+    }
+    .content { position: relative; z-index: 1; }
+
+    /* Page label */
+    .page-label-wrap { position: relative; display: inline-block; margin-top: 20px; }
+    .page-label {
+      font-family: "Quicksand", sans-serif;
+      font-weight: 700;
+      font-size: 2.6rem;
+      color: #1a0f5c;
+      padding: 14px 70px;
+      border-radius: 60px;
+      border: 3px solid #e0a82e;
+      background: linear-gradient(180deg, #f6efff, #e4d6ff);
+      box-shadow: 0 0 20px rgba(224,168,46,.5);
+      margin: 0;
+    }
+    .crown {
+      position: absolute; top: -34px; left: -30px;
+      font-size: 3.6rem; color: #f5b82e;
+      text-shadow: 0 0 14px rgba(245,184,46,.8);
+      transform: rotate(-12deg);
+    }
+    .cal-badge {
+      position: absolute; top: -20px; right: -50px;
+      width: 78px; height: 78px; border-radius: 18px;
+      background: linear-gradient(180deg, #fff, #e4d6ff);
+      border: 3px solid #fff;
+      box-shadow: 0 0 16px rgba(255,255,255,.6);
+      display: flex; align-items: center; justify-content: center;
+      color: #7c3aed; font-size: 2.6rem;
+    }
+
+    /* January Events heading */
+    .month-title {
+      display: inline-block;
+      font-family: "Dancing Script", cursive;
+      font-weight: 700;
+      font-size: 3.4rem;
+      color: #1a0f5c;
+      padding: 4px 70px 10px;
+      border-radius: 60px;
+      border: 3px solid #e0a82e;
+      background: linear-gradient(180deg, #f6efff, #e4d6ff);
+      box-shadow: 0 0 20px rgba(224,168,46,.45);
+      margin: 0;
+    }
+
+    /* Events panel */
+    .events-panel {
+      position: relative;
+      border: 3px solid #e0a82e;
+      border-radius: 40px;
+      background: linear-gradient(180deg, #f8f4ff, #ece3ff);
+      padding: 22px;
+      box-shadow: 0 0 30px rgba(224,168,46,.35);
+    }
+
+    .event-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      background: #fbf9ff;
+      border: 2px solid #e6dcff;
+      border-radius: 22px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .event-row:last-child { margin-bottom: 0; }
+    .event-row:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(76,31,196,.25); }
+
+    .event-thumb {
+      width: 250px; height: 140px;
+      border-radius: 20px;
+      border: 2px solid #1a0f5c;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    /* Wolf moon */
+    .thumb-wolf {
+      background:
+        radial-gradient(circle at 50% 50%, #fff 0 24%, #d6d6ee 26% 34%, transparent 36%),
+        linear-gradient(180deg, #0b1445, #1b2a7a);
+    }
+    .thumb-wolf::after, .thumb-super::after {
+      content: ""; position: absolute; left: 50%; top: 50%;
+      width: 100px; height: 100px; transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff, #d4d4ea 55%, #9a9ac0);
+      box-shadow: 0 0 26px rgba(255,255,255,.6);
+    }
+    .thumb-super { background: linear-gradient(180deg, #0b1445, #1b2a7a); }
+    .thumb-super::after {
+      background: radial-gradient(circle at 35% 35%, #e8f3ff, #7fb2ff 55%, #3a64d8);
+      box-shadow: 0 0 26px rgba(120,170,255,.8);
+    }
+    /* Meteor shower */
+    .thumb-meteor {
+      background:
+        linear-gradient(180deg, #050a30 0%, #14216b 70%, #0b0f33 100%);
+    }
+    .thumb-meteor::before {
+      content: "";
+      position: absolute; top: 26%; left: 28%;
+      width: 130px; height: 4px;
+      background: linear-gradient(90deg, transparent, #ffd28a, #fff);
+      transform: rotate(-35deg);
+      border-radius: 4px;
+      box-shadow: 0 0 12px #ffb347;
+    }
+    .thumb-meteor::after {
+      content: "🌲🌲🌲🌲🌲🌲";
+      position: absolute; bottom: -6px; left: 0; right: 0;
+      font-size: 1.4rem; letter-spacing: -4px; filter: brightness(.15);
+      white-space: nowrap; overflow: hidden;
+    }
+
+    .event-info { flex: 1; min-width: 200px; }
+    .event-name {
+      font-family: "Quicksand", sans-serif;
+      font-size: 2.2rem; font-weight: 700; color: #1a0f5c;
+      margin: 0; line-height: 1.15;
+    }
+    .event-date { font-size: 1.7rem; font-weight: 700; color: #1a0f5c; }
+    .event-date i { color: #3a22b5; margin-right: 10px; }
+
+    .btn-details {
+      background: linear-gradient(180deg, #6d3be0, #3a1d9c);
+      color: #fff;
+      font-weight: 700; font-size: 1.6rem;
+      border: 3px solid #e0a82e;
+      border-radius: 50px;
+      padding: 14px 40px;
+      box-shadow: 0 0 14px rgba(224,168,46,.5);
+      white-space: nowrap;
+    }
+    .btn-details:hover { color: #fff; filter: brightness(1.15); }
+
+    /* Footer ornament */
+    .ornament {
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      margin-top: 22px; color: #e0a82e;
+    }
+    .ornament::before, .ornament::after {
+      content: ""; width: 200px; max-width: 28%; height: 2px;
+      background: linear-gradient(90deg, transparent, #e0a82e, transparent);
+    }
+    .ornament i { font-size: 2rem; }
+
+    /* Decorations */
+    .deco { position: fixed; z-index: 0; pointer-events: none; }
+    .deco-flower-l  { bottom: 0; left: 0;  font-size: 6rem; color: #a855f7; text-shadow: 0 0 16px #c084fc; }
+    .deco-flower-r  { bottom: 0; right: 0; font-size: 6rem; color: #a855f7; text-shadow: 0 0 16px #c084fc; }
+    .deco-flower-tl { top: 24%; left: 0;   font-size: 4.5rem; color: #a855f7; text-shadow: 0 0 16px #c084fc; }
+    .deco-star-l { top: 2%; left: 1.5%; font-size: 3rem; color: #ffd84d; text-shadow: 0 0 14px #ffd84d; }
+    .sparkle-y { position: fixed; color: #ffd84d; text-shadow: 0 0 12px #ffd84d; pointer-events: none; z-index: 0; }
+
+    @media (max-width: 991px) {
+      .page-label { font-size: 1.4rem; padding: 10px 28px; }
+      .crown { font-size: 2.2rem; top: -22px; left: -10px; }
+      .cal-badge { width: 48px; height: 48px; font-size: 1.6rem; right: -14px; top: -14px; }
+      .month-title { font-size: 2rem; padding: 4px 30px 8px; }
+      .events-panel { padding: 12px; border-radius: 26px; }
+      .event-row { justify-content: center; text-align: center; gap: 12px; }
+      .event-thumb { width: 100%; height: 150px; }
+      .event-name { font-size: 1.5rem; }
+      .event-date { font-size: 1.2rem; }
+      .btn-details { font-size: 1.2rem; padding: 10px 28px; }
+      .deco, .sparkle-y { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Decorations -->
+  <i class="bi bi-flower1 deco deco-flower-l"></i>
+  <i class="bi bi-flower1 deco deco-flower-r"></i>
+  <i class="bi bi-flower2 deco deco-flower-tl"></i>
+  <i class="bi bi-star-fill deco deco-star-l"></i>
+  <span class="sparkle-y" style="top:4%; right:30%; font-size:1.8rem;">✦</span>
+  <span class="sparkle-y" style="top:22%; right:4%; font-size:2.4rem;">✦</span>
+  <span class="sparkle-y" style="top:45%; left:2%; font-size:1.6rem;">✦</span>
+  <span class="sparkle-y" style="bottom:20%; right:3%; font-size:1.6rem;">✦</span>
+
+  <div class="container content py-4">
+
+    <!-- Page label -->
+    <div class="text-center mb-4">
+      <div class="page-label-wrap">
+        <i class="bi bi-gem crown"></i>
+        <h1 class="page-label">6. Monthly Events List Page</h1>
+        <div class="cal-badge"><i class="bi bi-calendar3"></i></div>
+      </div>
+    </div>
+
+    <!-- January Events heading -->
+    <div class="text-center mb-4">
+      <h2 class="month-title" id="monthTitle">January Events</h2>
+    </div>
+
+    <!-- Events list -->
+    <div class="events-panel mx-auto" style="max-width: 1000px;">
+
+      <div class="event-row">
+        <div class="event-thumb thumb-wolf"></div>
+        <div class="event-info">
+          <h3 class="event-name">Wolf Moon</h3>
+          <div class="event-date"><i class="bi bi-calendar3"></i>22 Jan 2027</div>
+        </div>
+        <a href="#" class="btn btn-details" data-event="Wolf Moon">View Details <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+
+      <div class="event-row">
+        <div class="event-thumb thumb-meteor"></div>
+        <div class="event-info">
+          <h3 class="event-name">Quadrantid Meteor Shower</h3>
+          <div class="event-date"><i class="bi bi-calendar3"></i>03 Jan 2027</div>
+        </div>
+        <a href="#" class="btn btn-details" data-event="Quadrantid Meteor Shower">View Details <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+
+      <div class="event-row">
+        <div class="event-thumb thumb-super"></div>
+        <div class="event-info">
+          <h3 class="event-name">Supermoon</h3>
+          <div class="event-date"><i class="bi bi-calendar3"></i>18 Jan 2027</div>
+        </div>
+        <a href="#" class="btn btn-details" data-event="Supermoon">View Details <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+
+    </div>
+
+    <!-- Footer ornament -->
+    <div class="ornament">
+      <i class="bi bi-star-fill"></i>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // View Details buttons
+    document.querySelectorAll('.btn-details').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        const name = btn.dataset.event;
+        alert('Opening details for: ' + name);
+        // window.location.href = 'details.html?event=' + encodeURIComponent(name);
+      });
+    });
+  </script>
+</body>
+</html>
