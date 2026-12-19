@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPJSLogic - Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(180deg, #dcd9ff 0%, #e9e4ff 100%);
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    /* ---------- Navbar ---------- */
+    .spjs-navbar {
+      background: linear-gradient(120deg, #1a0b5e 0%, #2d1b8f 50%, #1a0b5e 100%);
+      border: 2px solid #12084a;
+      border-radius: 18px;
+      padding: 14px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .spjs-navbar::before {
+      content: "✦  ·  ✧  ·  ✦      ·   ✧   ·   ✦      ·  ✧  ·  ✦";
+      position: absolute;
+      inset: 0;
+      color: rgba(255, 215, 80, 0.55);
+      font-size: 1.1rem;
+      letter-spacing: 40px;
+      white-space: nowrap;
+      overflow: hidden;
+      pointer-events: none;
+      padding-top: 18px;
+    }
+    .brand-logo {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #c77dff, #5a189a);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 1.6rem; font-style: italic;
+      box-shadow: 0 0 14px rgba(199, 125, 255, .8);
+      border: 2px solid #fff;
+    }
+    .brand-text {
+      font-size: 2rem; font-weight: 800; color: #fff; position: relative; z-index: 1;
+    }
+    .brand-text span { color: #35d4f5; }
+    .profile-btn {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid #cbbcff;
+      color: #5b21b6;
+      font-size: 1.9rem;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 1;
+    }
+
+    /* ---------- Hero banner ---------- */
+    .hero-banner {
+      background:
+        radial-gradient(circle at 15% 80%, rgba(255, 130, 220, .7), transparent 30%),
+        radial-gradient(circle at 90% 90%, rgba(255, 130, 220, .7), transparent 30%),
+        linear-gradient(120deg, #3b4fd8 0%, #6a5af9 45%, #8f6bff 100%);
+      border: 2px solid #12084a;
+      border-radius: 18px;
+      padding: 40px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+    }
+    .hero-banner h1 {
+      font-weight: 800;
+      font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+      color: #0f0a45;
+      text-shadow: 2px 2px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff;
+    }
+    .hero-banner h1 .grad {
+      background: linear-gradient(90deg, #ff7ee8, #a855f7, #22d3ee);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: none;
+      -webkit-text-stroke: 1px #fff;
+    }
+    .hero-banner p {
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      font-weight: 600;
+      color: #0f0a45;
+      text-shadow: 1px 1px 0 #fff, -1px -1px 0 #fff;
+      margin-bottom: 0;
+    }
+    .hero-icon {
+      position: absolute;
+      font-size: clamp(3rem, 8vw, 6rem);
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .hero-icon.left  { left: 4%;  color: #12084a; }
+    .hero-icon.right { right: 4%; color: #d8b4fe; }
+    .sparkle { position: absolute; color: #ffd84d; font-size: 1.6rem; }
+    .sp1 { top: 12%; left: 6%; }
+    .sp2 { bottom: 18%; left: 22%; }
+    .sp3 { top: 14%; right: 12%; }
+    .sp4 { bottom: 12%; right: 26%; }
+
+    /* ---------- Events section ---------- */
+    .events-wrapper {
+      border: 2px solid #3a22b5;
+      border-radius: 22px;
+      background: #f4f1ff;
+      overflow: hidden;
+    }
+    .events-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0;
+      background: #e7e2ff;
+    }
+    .events-title {
+      background: linear-gradient(90deg, #4c1fc4, #7c3aed);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.6rem;
+      padding: 12px 40px 12px 22px;
+      border-bottom-right-radius: 40px;
+    }
+    .btn-explore {
+      background: linear-gradient(90deg, #9333ea, #06b6d4);
+      color: #fff;
+      font-weight: 600;
+      border: 3px solid #3a22b5;
+      border-radius: 40px;
+      padding: 10px 26px;
+      margin: 10px 18px;
+    }
+    .btn-explore:hover { color: #fff; filter: brightness(1.1); }
+
+    .event-card {
+      background: #f8f6ff;
+      border: 2px solid #3a22b5;
+      border-radius: 20px;
+      margin: 0 6px 6px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .moon-img {
+      width: 390px; max-width: 100%; height: 175px;
+      border-radius: 18px;
+      border: 3px solid #12084a;
+      background:
+        radial-gradient(circle at 50% 50%, #f1f1f1 0 22%, #bdbdbd 23% 30%, transparent 31%),
+        linear-gradient(180deg, #0b1445, #1b2a7a);
+      position: relative;
+      overflow: hidden;
+    }
+    .moon-img::after {
+      content: "";
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 150px; height: 150px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #d4d4d4 55%, #9a9a9a);
+      box-shadow: 0 0 30px rgba(255, 255, 255, .6);
+    }
+    .event-name { font-size: 2.4rem; font-weight: 700; color: #1e0f78; margin: 0; }
+    .event-date { font-size: 1.7rem; color: #1e0f78; }
+    .event-date i { color: #4c1fc4; margin-right: 10px; }
+
+    @media (max-width: 767px) {
+      .brand-text { font-size: 1.4rem; }
+      .event-card { gap: 16px; justify-content: center; text-align: center; }
+      .event-name { font-size: 1.8rem; }
+      .event-date { font-size: 1.2rem; }
+      .events-title { font-size: 1.2rem; }
+      .hero-icon { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container py-3">
+
+    <!-- Page label -->
+    <div class="text-center mb-3">
+      <span class="badge rounded-pill px-4 py-2 fs-4"
+            style="background:linear-gradient(90deg,#f5c6ff,#d8c8ff); color:#1e0f78; border:3px solid #3a22b5;">
+        3. Dashboard Page
+      </span>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="spjs-navbar d-flex justify-content-between align-items-center mb-2">
+      <div class="d-flex align-items-center gap-3">
+        <div class="brand-logo">S</div>
+        <div class="brand-text">SPJS<span>Logic</span></div>
+      </div>
+      <button class="profile-btn" aria-label="Profile">
+        <i class="bi bi-person-fill"></i>
+      </button>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner mb-3">
+      <i class="bi bi-binoculars-fill hero-icon left"></i>
+      <i class="bi bi-globe-americas hero-icon right"></i>
+      <span class="sparkle sp1">✦</span>
+      <span class="sparkle sp2">✦</span>
+      <span class="sparkle sp3">✦</span>
+      <span class="sparkle sp4">✦</span>
+
+      <h1>Welcome to <span class="grad">SPJSLogic!</span></h1>
+      <p>Explore the wonders of the Universe</p>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section class="events-wrapper">
+      <div class="events-header">
+        <div class="events-title">
+          <i class="bi bi-megaphone-fill me-2"></i>Upcoming Astronomy Events
+        </div>
+        <a href="#" class="btn btn-explore">Explore Events <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+
+      <div class="event-card mt-2">
+        <div class="moon-img"></div>
+        <div>
+          <h2 class="event-name">Wolf Moon</h2>
+          <div class="event-date">
+            <i class="bi bi-calendar3"></i>22 Jan 2027 &bull; 08:17 PM
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
