@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPJSLogic - Select Month</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      min-height: 100vh;
+      color: #fff;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 0% 100%, rgba(168,85,247,.55), transparent 30%),
+        radial-gradient(circle at 100% 100%, rgba(168,85,247,.55), transparent 30%),
+        radial-gradient(circle at 100% 0%, rgba(59,130,246,.35), transparent 30%),
+        linear-gradient(180deg, #050420 0%, #0b0a45 50%, #130b5e 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Star field */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 8% 30%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 22% 12%, #fff, transparent),
+        radial-gradient(2px 2px at 40% 40%, #bfe4ff, transparent),
+        radial-gradient(1.5px 1.5px at 58% 28%, #fff, transparent),
+        radial-gradient(2px 2px at 75% 45%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 92% 60%, #fff, transparent),
+        radial-gradient(2px 2px at 15% 75%, #ffe9a8, transparent),
+        radial-gradient(1.5px 1.5px at 65% 85%, #fff, transparent),
+        radial-gradient(2px 2px at 85% 92%, #fff, transparent);
+    }
+    .content { position: relative; z-index: 1; }
+
+    /* Page label pill */
+    .page-pill {
+      display: inline-flex; align-items: center; gap: 16px;
+      padding: 8px 50px;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #d9c4ff, #c4a4ff);
+      border: 3px solid #60a5fa;
+      box-shadow: 0 0 24px rgba(96,165,250,.8);
+      color: #14084f;
+      font-size: 2.4rem; font-weight: 800;
+    }
+    .star-y { color: #ffd84d; font-size: 2.6rem; text-shadow: 0 0 12px #ffd84d; }
+
+    /* Select Month heading */
+    .select-title {
+      display: inline-flex; align-items: center; gap: 22px;
+      padding: 8px 70px;
+      border-radius: 50px;
+      border: 3px solid #38bdf8;
+      background: linear-gradient(90deg, #1e1b8f, #2a1fb0);
+      box-shadow: 0 0 22px rgba(56,189,248,.8), inset 0 0 18px rgba(56,189,248,.35);
+      font-size: 3rem; font-weight: 800;
+    }
+    .select-title i { color: #5ee0ff; font-size: 3rem; }
+    .select-title span { color: #35d4f5; }
+
+    /* Month buttons */
+    .month-btn {
+      width: 100%;
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      padding: 16px 10px;
+      border-radius: 40px;
+      border: 3px solid #3b82f6;
+      background: linear-gradient(180deg, #e9e0ff 0%, #c9b3ff 100%);
+      box-shadow: 0 0 16px rgba(59,130,246,.85), inset 0 0 14px rgba(255,255,255,.55);
+      color: #14084f;
+      font-size: 2rem; font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .month-btn .emoji { font-size: 2.4rem; line-height: 1; }
+    .month-btn:hover { transform: translateY(-4px) scale(1.03); }
+    .month-btn.active {
+      border-color: #e879f9;
+      background: linear-gradient(180deg, #f5d0fe 0%, #c084fc 100%);
+      box-shadow: 0 0 26px rgba(232,121,249,.95), inset 0 0 16px rgba(255,255,255,.6);
+      transform: scale(1.05);
+    }
+
+    /* Alternate tint for variety, like the design */
+    .month-col:nth-child(even) .month-btn:not(.active) {
+      background: linear-gradient(180deg, #f1d9ff 0%, #d4a8ff 100%);
+    }
+
+    /* View Events button */
+    .next-wrap { position: relative; display: inline-block; }
+    .next-wrap::before {
+      content: "";
+      position: absolute; inset: -12px -45px;
+      border: 3px solid #fbbf24;
+      border-radius: 50%;
+      opacity: .85;
+      pointer-events: none;
+    }
+    .btn-view {
+      position: relative;
+      display: inline-flex; align-items: center; gap: 26px;
+      padding: 14px 80px;
+      border-radius: 50px;
+      border: 3px solid #a78bfa;
+      background: linear-gradient(90deg, #4338ca, #a21caf);
+      color: #fff; font-size: 2.2rem; font-weight: 700;
+      box-shadow: 0 0 28px rgba(217,70,239,.9);
+    }
+    .btn-view:hover { color: #fff; filter: brightness(1.15); }
+    .btn-view .rocket { font-size: 2.6rem; }
+
+    /* Decorations */
+    .deco { position: fixed; z-index: 0; pointer-events: none; }
+    .deco-saturn { top: 3%; left: 3%; font-size: 5.5rem; color: #fb923c; text-shadow: 0 0 25px #f97316; }
+    .deco-earth  { top: 2%; right: 3%; font-size: 6rem; color: #60a5fa; text-shadow: 0 0 25px #3b82f6; }
+    .deco-astro  { bottom: 6px; left: 14px; font-size: 5rem; }
+    .deco-scope  { bottom: 6px; right: 20px; font-size: 5rem; color: #93c5fd; }
+    .sparkle-y { position: fixed; color: #ffd84d; text-shadow: 0 0 12px #ffd84d; pointer-events: none; z-index: 0; }
+
+    @media (max-width: 991px) {
+      .page-pill { font-size: 1.4rem; padding: 8px 24px; }
+      .star-y { font-size: 1.6rem; }
+      .select-title { font-size: 1.8rem; padding: 6px 30px; }
+      .select-title i { font-size: 1.8rem; }
+      .month-btn { font-size: 1.3rem; padding: 12px 8px; }
+      .month-btn .emoji { font-size: 1.6rem; }
+      .btn-view { font-size: 1.4rem; padding: 12px 40px; gap: 14px; }
+      .deco, .sparkle-y { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Decorative elements -->
+  <i class="bi bi-brightness-high-fill deco deco-saturn"></i>
+  <i class="bi bi-globe-americas deco deco-earth"></i>
+  <span class="deco deco-astro">🧑‍🚀</span>
+  <i class="bi bi-binoculars-fill deco deco-scope"></i>
+  <span class="sparkle-y" style="top:24%; left:2%; font-size:2rem;">✦</span>
+  <span class="sparkle-y" style="top:35%; right:2%; font-size:1.6rem;">✦</span>
+  <span class="sparkle-y" style="bottom:12%; left:28%; font-size:2.6rem;">✦</span>
+
+  <div class="container content py-4">
+
+    <!-- Page label -->
+    <div class="text-center mb-3">
+      <div class="page-pill">
+        <span class="star-y">✦</span>
+        5. Month Calendar Page
+        <span class="star-y">✦</span>
+      </div>
+    </div>
+
+    <!-- Select Month heading -->
+    <div class="text-center mb-4">
+      <h2 class="select-title mb-0">
+        <i class="bi bi-calendar3"></i>
+        <span class="text-white">Select <span>Month</span></span>
+      </h2>
+    </div>
+
+    <!-- Month grid -->
+    <div class="row g-3 mb-5" id="monthGrid">
+
+      <div class="col-6 col-md-3 month-col">
+        <button class="month-btn" data-month="1">January <span class="emoji">😊</span></button>
+      </div>
+      <div class="col-6 col-md-3 month-col">
+        <button class="month-btn" data-month="2">February <span class="emoji">❤️</span></button>
+      </div>
+      <div class="col-6 col-md-3 month-col">
+        <button class="month-btn" data-month="3">March <span class="emoji">🍀</span></button>
+      </div>
+      <div class="col-6 col-md-3 month-col">
+        <button class="month-btn" data-month="4">April <span class="emoji">🌸</span></button>
+      </div>
+
+      <div class="col-6 col-md-3 month-col">
+        <button class="month-btn" data-month="5">May <span class="emoji">🌻</span></button>
+      </div>
+      <div class="col-6 col-md-3 month-col">
+        <button class="month-btn" data-month="6">June <span class="emoji">☀️</span></button>
+      </div>
+      <div class="col-6 col-md-3 month-col">
+        <button class="month-btn" data-month="7">July <span class="emoji">🍉</span></button>
+      </div>
+      <div class="col-6 col-md-3 month-col">
+        <button class="month-btn" data-month="8">August <span class="emoji">🏖️</span></button>
+      </div>
+
+      <div class="col-6 col-md-3 month-col">
+        <button class="month-btn" data-month="9">September <span class="emoji">🍁</span></button>
+      </div>
+      <div class="col-6 col-md-3 month-col">
+        <button class="month-btn" data-month="10">October <span class="emoji">🎃</span></button>
+      </div>
+      <div class="col-6 col-md-3 month-col">
+        <button class="month-btn" data-month="11">November <span class="emoji">☕</span></button>
+      </div>
+      <div class="col-6 col-md-3 month-col">
+        <button class="month-btn" data-month="12">December <span class="emoji">🎄</span></button>
+      </div>
+
+    </div>
+
+    <!-- View Events button -->
+    <div class="text-center pb-5">
+      <div class="next-wrap">
+        <a href="#" id="viewBtn" class="btn btn-view">
+          <span class="rocket">🚀</span> View Events <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const months = document.querySelectorAll('.month-btn');
+    const viewBtn = document.getElementById('viewBtn');
+    const names = ['January','February','March','April','May','June','July',
+                   'August','September','October','November','December'];
+
+    // Select a month (only one active at a time)
+    months.forEach(btn => {
+      btn.addEventListener('click', () => {
+        months.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // View Events: use the selected month
+    viewBtn.addEventListener('click', e => {
+      e.preventDefault();
+      const active = document.querySelector('.month-btn.active');
+      if (!active) {
+        alert('Please select a month first.');
+        return;
+      }
+      const m = active.dataset.month;
+      alert('Selected month: ' + names[m - 1]);
+      // window.location.href = 'events.html?month=' + m;
+    });
+  </script>
+</body>
+</html>
